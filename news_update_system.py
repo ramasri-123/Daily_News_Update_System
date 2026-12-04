@@ -8,94 +8,64 @@ Original file is located at
 """
 
 import feedparser
-
 rss_url = "https://feeds.bbci.co.uk/news/world/rss.xml"
-
 feed = feedparser.parse(rss_url)
-
 print("Total news articles:", len(feed.entries))
-
 for article in feed.entries[:5]:
     print("Headline:", article.title)
     print("Link:", article.link)
     print("----------------------")
-
+    
 # Check details of the first news article
 
 article = feed.entries[0]
-
 print("Headline:", article.get("title", "Not available"))
 print("Description:", article.get("summary", "Not available"))
 print("Published Date:", article.get("published", "Not available"))
 print("News Link:", article.get("link", "Not available"))
 print("News Source:", feed.feed.get("title", "Not available"))
-
 article.get("summary", "Not available")
 
 import feedparser
-
 news_feeds = {
     "World": "https://feeds.bbci.co.uk/news/world/rss.xml",
-
     "India": "https://indianexpress.com/feed/",
-
     "Business": "https://indianexpress.com/section/business/feed/",
-
     "Technology": "https://indianexpress.com/section/technology/tech-news-technology/feed/",
-
     "Artificial Intelligence": "https://indianexpress.com/section/technology/artificial-intelligence/feed/",
-
     "Science": "https://indianexpress.com/section/technology/science/feed/",
-
     "Sports": "https://indianexpress.com/section/sports/feed/",
-
     "Cricket": "https://indianexpress.com/section/sports/cricket/feed/",
-
     "Movies": "https://indianexpress.com/section/entertainment/feed/",
-
     "Bollywood": "https://indianexpress.com/section/entertainment/bollywood/feed/",
-
     "Fashion": "https://indianexpress.com/section/lifestyle/fashion/feed/",
-
     "Education": "https://indianexpress.com/section/education/feed/",
-
     "Environment": "https://indianexpress.com/section/world/climate-change/feed/"
 }
-
 for category, rss_url in news_feeds.items():
-
     feed = feedparser.parse(rss_url)
-
     print("Category:", category)
     print("Articles found:", len(feed.entries))
-
     if len(feed.entries) > 0:
         print("Status: Working")
     else:
         print("Status: No articles found")
-
     print("-------------------------")
-
 import requests
 import feedparser
-
 for category, rss_url in news_feeds.items():
-
     try:
         response = requests.get(
             rss_url,
             headers={"User-Agent": "Mozilla/5.0"},
             timeout=20
         )
-
         feed = feedparser.parse(response.content)
-
         print("Category:", category)
         print("HTTP Status:", response.status_code)
         print("Articles:", len(feed.entries))
         print("Feed Error:", feed.bozo if feed.bozo else "No parsing error")
         print("-------------------------")
-
     except Exception as error:
         print("Category:", category)
         print("Error:", error)
@@ -103,7 +73,6 @@ for category, rss_url in news_feeds.items():
 
 import requests
 import feedparser
-
 # Updated RSS feed list
 test_feeds = {
     "World": "https://feeds.bbci.co.uk/news/world/rss.xml",
@@ -119,7 +88,6 @@ test_feeds = {
     "Cricket": "https://feeds.bbci.co.uk/sport/cricket/rss.xml",
     "Space": "https://www.nasa.gov/news-release/feed/"
 }
-
 print("Testing updated feed list")
 print("Total categories:", len(test_feeds))
 print("Categories:", list(test_feeds.keys()))
@@ -127,29 +95,23 @@ print("\n")
 
 # Test each feed
 for category, rss_url in test_feeds.items():
-
     try:
         response = requests.get(
             rss_url,
             headers={"User-Agent": "Mozilla/5.0"},
             timeout=20
         )
-
         feed = feedparser.parse(response.content)
-
         print(
             category,
             "| HTTP:", response.status_code,
             "| Articles:", len(feed.entries),
             "| Error:", feed.bozo
         )
-
     except Exception as error:
         print(category, "| Error:", error)
-
 import requests
 import feedparser
-
 all_news = []
 seen_links = set()
 
@@ -515,7 +477,7 @@ sender_email = os.environ.get("GMAIL_ADDRESS")
 app_password = os.environ.get("GMAIL_APP_PASSWORD")
 
 # Enter the receiver's email address
-receiver_email = "receiver@gmail.com"
+receiver_email = "pothularamasri@gmail.com"
 
 # Create email
 message = MIMEMultipart("alternative")
