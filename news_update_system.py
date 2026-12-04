@@ -7,8 +7,6 @@ Original file is located at
     https://colab.research.google.com/drive/1MdcsxV9iDSzD0kzJBnwQqb2xpYRO3xhR
 """
 
-!pip install feedparser
-
 import feedparser
 
 rss_url = "https://feeds.bbci.co.uk/news/world/rss.xml"
