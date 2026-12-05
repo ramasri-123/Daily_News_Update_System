@@ -3,7 +3,7 @@ name: Daily News Update
 
 on:
   schedule:
-    - cron: '10 5 * * *'
+    - cron: '20 5 * * *'
 
   workflow_dispatch:
 
